@@ -1,0 +1,28 @@
+{
+    "inputs": [
+        {
+            "type":"prompString",
+            "id":"github-token",
+            "description":"GitHub personal access token",
+            "password":true
+
+        }
+    ],
+    "servers":{
+        "github":{git
+            "command":"docker",
+            "args":[
+                "run",
+                "-i",
+                "--rm",
+                "-e",
+                "GITHUB_PERSONAL_ACCESS_TOKEN",
+                "ghcr.io/github-mpc-server"
+            ],
+            "env": {
+                "GITHUB_PERSONAL_ACCESS_TOKEN": "${input:github-token}"
+            }            
+        }
+    }
+
+}
